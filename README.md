@@ -36,7 +36,6 @@ Weather WebApp/
 ├── index.html          # Main HTML structure
 ├── style.css           # Styling, layout, and responsive styles
 ├── script.js           # Fetch logic, coordinate mapping, and DOM updates
-├── config.js           # Configuration file for API keys
 └── myImg/              # Weather illustration and metric icon assets
     ├── sun.png
     ├── rain.png
