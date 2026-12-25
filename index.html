@@ -1,5 +1,3 @@
-<!-- Open this applicarion using the url "http://localhost:5500" -->
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,56 +5,174 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>Atmos — Weather Forecast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans+Pinstripe:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <title>Search for Weather</title>
 </head>
 
-<body>
-<!-- ************************************************************* SEARCH BAR ************************************************************* -->
-    <div class="search">
-        <div class="search-icon"><i class="fa-solid fa-magnifying-glass-location icon"></i></div>
-        <input id="search-input-id" class="searchinput" type="text" placeholder="search for a city ...">
+<body class="theme-clear-day">
+    <!-- Ambient animated background layer -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div id="weather-particles" class="weather-particles"></div>
     </div>
-<!-- ***************************************************** TEMPERATURE & WEATHER IMAGE ***************************************************** -->
-    <div class="weather-details">
-        <div class="temp-img-div-class">
-            <div id="temp">
-                <img class="weather-img" src="myImg/thermometer.png"><span id="temperature-value">30.84°C</span>
-                <p id="city-name">Kolkata</p>
+
+    <main class="app-shell">
+        <!-- Top Bar: Brand, Search, Location & Unit Toggle -->
+        <header class="top-bar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <span class="brand-name">Atmos</span>
             </div>
-            <div id="weather-Img">
-                <img id="weather-condition-img" src="myImg/sun.png" alt="Weather condition">
+
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-leading-icon"></i>
+                    <input id="search-input-id" class="search-input" type="text" placeholder="Search for a city (e.g., Kolkata, Tokyo, London)..." autocomplete="off">
+                    <button id="search-btn" class="search-action-btn" type="button" title="Search city" aria-label="Search city">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
             </div>
+
+            <div class="top-controls">
+                <button id="location-btn" class="icon-pill-btn" type="button" title="Use my current location" aria-label="Use my current location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span class="btn-label">Locate</span>
+                </button>
+                <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                    <button id="unit-c" class="unit-btn active" type="button">°C</button>
+                    <button id="unit-f" class="unit-btn" type="button">°F</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick City Chips -->
+        <div class="quick-cities" aria-label="Popular cities">
+            <span class="quick-label"><i class="fa-solid fa-compass"></i> Quick explore:</span>
+            <button class="city-chip" type="button" data-city="Kolkata">Kolkata</button>
+            <button class="city-chip" type="button" data-city="London">London</button>
+            <button class="city-chip" type="button" data-city="Tokyo">Tokyo</button>
+            <button class="city-chip" type="button" data-city="New York">New York</button>
+            <button class="city-chip" type="button" data-city="Paris">Paris</button>
         </div>
-<!-- ************************************************* FEELS-LIKE | HUMIDITY | WIND-SPEED ************************************************* -->
-        <div class="sub-report-main-div">
-            <div id="feels-like" class="sub-report">
-                <img src="myImg/feelsLike.png">
-                <p class="para-class-const">
-                    Feels Like
-                </p>
-                <p id="feels-like-para">37.17°C</p>
-            </div>
-            <div id="humidity" class="sub-report">
-                <img src="myImg/humidity.png">
-                <p class="para-class-const">
-                    Humidity
-                </p>
-                <p id="humidity-para">70%</p>
-            </div>
-            <div id="wind-speed" class="sub-report">
-                <img src="myImg/wind.png">
-                <p class="para-class-const">
-                    Wind Speed
-                </p>
-                <p id="wind-speed-para">3.96 m/s</p>
-            </div>
+
+        <!-- Status / Error Toast -->
+        <div id="status-banner" class="status-banner hidden" role="alert">
+            <i id="status-icon" class="fa-solid fa-circle-info"></i>
+            <span id="status-message"></span>
+            <button id="status-close" class="status-close" type="button" aria-label="Dismiss message">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-    </div>
+
+        <!-- Main Hero Weather Card -->
+        <section class="weather-hero glass-card" aria-live="polite">
+            <div class="hero-left">
+                <div class="location-header">
+                    <div class="city-row">
+                        <i class="fa-solid fa-location-dot location-pin"></i>
+                        <h1 id="city-name">Kolkata</h1>
+                        <span id="country-badge" class="country-badge">IN</span>
+                    </div>
+                    <p id="date-time" class="date-time">Updated just now</p>
+                </div>
+
+                <div class="temp-display">
+                    <span id="temperature-value" class="temp-number">30.8°C</span>
+                    <div class="condition-stack">
+                        <span id="weather-condition-badge" class="condition-badge">Clear Sky</span>
+                        <span id="temp-range" class="temp-range">
+                            <i class="fa-solid fa-temperature-arrow-up"></i> <span id="temp-max">33°</span>
+                            <span class="divider">•</span>
+                            <i class="fa-solid fa-temperature-arrow-down"></i> <span id="temp-min">27°</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div id="weather-illustration" class="weather-illustration" aria-label="Weather condition illustration">
+                    <!-- Dynamic animated SVG injected by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Weather Metrics Grid -->
+        <section class="metrics-grid" aria-label="Weather details">
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon feels-icon"><i class="fa-solid fa-temperature-half"></i></span>
+                    <span class="metric-title">Feels Like</span>
+                </div>
+                <p id="feels-like-para" class="metric-value">37.2°C</p>
+                <p id="feels-like-note" class="metric-sub">Warm &amp; humid</p>
+            </article>
+
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon humidity-icon"><i class="fa-solid fa-droplet"></i></span>
+                    <span class="metric-title">Humidity</span>
+                </div>
+                <p id="humidity-para" class="metric-value">70%</p>
+                <div class="humidity-bar-track" aria-hidden="true">
+                    <div id="humidity-bar-fill" class="humidity-bar-fill" style="width: 70%;"></div>
+                </div>
+            </article>
+
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon wind-icon"><i class="fa-solid fa-wind"></i></span>
+                    <span class="metric-title">Wind Speed</span>
+                </div>
+                <p id="wind-speed-para" class="metric-value">3.96 m/s</p>
+                <p id="wind-dir-note" class="metric-sub">Gentle breeze</p>
+            </article>
+
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon pressure-icon"><i class="fa-solid fa-gauge-high"></i></span>
+                    <span class="metric-title">Pressure</span>
+                </div>
+                <p id="pressure-para" class="metric-value">1012 hPa</p>
+                <p class="metric-sub">Atmospheric</p>
+            </article>
+
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon visibility-icon"><i class="fa-solid fa-eye"></i></span>
+                    <span class="metric-title">Visibility</span>
+                </div>
+                <p id="visibility-para" class="metric-value">10.0 km</p>
+                <p class="metric-sub">Clear view</p>
+            </article>
+
+            <article class="metric-card glass-card">
+                <div class="metric-header">
+                    <span class="metric-icon sun-icon"><i class="fa-solid fa-sun"></i></span>
+                    <span class="metric-title">Sun Cycle</span>
+                </div>
+                <div class="sun-cycle-row">
+                    <div>
+                        <span class="sun-label"><i class="fa-solid fa-arrow-up"></i> Sunrise</span>
+                        <p id="sunrise-para" class="sun-time">05:24 AM</p>
+                    </div>
+                    <div>
+                        <span class="sun-label"><i class="fa-solid fa-arrow-down"></i> Sunset</span>
+                        <p id="sunset-para" class="sun-time">06:12 PM</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
     <script src="config.js"></script>
     <script src="script.js"></script>
 </body>

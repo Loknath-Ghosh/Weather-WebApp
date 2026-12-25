@@ -1,55 +1,52 @@
-# 🌦️ Weather WebApp
+# 🌦️ Atmos — Weather WebApp
 
-A beautiful, responsive, and interactive weather web application built using HTML5, CSS3, and vanilla JavaScript. It retrieves real-time weather information using the OpenWeatherMap API, featuring auto-location detection and dynamic weather condition styling.
+A modern, responsive, glassmorphic weather web application built using **HTML5, CSS3, and vanilla JavaScript**. It retrieves real-time weather information using the OpenWeatherMap API, featuring automatic geolocation, dynamic atmospheric themes, animated SVG weather illustrations, and ambient particle effects.
 
 ---
 
 ## ✨ Features
 
-*   🔍 **Global Search:** Find current weather information for any city around the world.
-*   📍 **Automatic Geolocation:** Automatically requests user location access on load to fetch and display the weather of the user's current city.
-*   📊 **Key Weather Metrics:**
-    *   **Temperature:** Current local temperature in Celsius (°C).
-    *   **Feels Like:** Apparent temperature details taking humidity and wind into account.
-    *   **Humidity:** Relative humidity percentage (%).
-    *   **Wind Speed:** Current wind velocity in meters per second (m/s).
-*   🎨 **Dynamic Weather Theming:** UI icons and illustrations adjust dynamically based on current weather conditions (e.g., Clear, Clouds, Rain, Thunderstorm, Snow, Mist, Haze/Fog, Tornado, etc.).
-*   📱 **Responsive Mobile Layout:** Adaptable layout designed with CSS breakpoints to look sleek and readable on screens as small as 360px.
-*   🖋️ **Elegant Typography:** Utilizes Google Fonts (*Rubik* and *Alumni Sans Pinstripe*) combined with radial gradient backdrops and modern glassmorphic container shadows.
+*   🔍 **Global City Search & Quick Explore:** Search any city worldwide using the search bar (via `Enter` or the search button) or click quick-explore city chips (`Kolkata`, `London`, `Tokyo`, `New York`, `Paris`).
+*   📍 **Geolocation Support:** Automatically detects your current location on load (when an API key is configured) or on demand via the **Locate** button.
+*   🌡️ **Unit Toggle (°C / °F):** Switch seamlessly between Metric (`°C`, `m/s`) and Imperial (`°F`, `mph`) units without re-fetching data.
+*   📊 **Comprehensive Weather Metrics:**
+    *   **Current Temperature & Range:** Live temperature with daily high/low (`temp_max` / `temp_min`) and condition badge.
+    *   **Feels Like:** Apparent temperature with contextual comfort notes.
+    *   **Humidity:** Relative humidity percentage with an animated progress bar.
+    *   **Wind Speed:** Wind velocity with descriptive wind intensity (`Calm air`, `Gentle breeze`, `Moderate wind`, `Strong gusts`).
+    *   **Atmospheric Pressure:** Current barometric pressure in `hPa`.
+    *   **Visibility:** Current visibility distance in `km`.
+    *   **Sun Cycle:** Local Sunrise and Sunset times adjusted for the city's timezone.
+*   🎨 **Dynamic Atmospheric Themes & Animated SVGs:** Background gradients, glowing ambient orbs, particle effects (raindrops & snowflakes), and custom animated inline SVG illustrations adapt automatically to the weather condition (`Clear Day`, `Clear Night`, `Clouds`, `Rain`, `Drizzle`, `Thunderstorm`, `Snow`, `Mist/Haze/Fog`).
+*   🔔 **Inline Status Banner:** Clean, dismissible status and error notifications instead of blocking browser alerts.
+*   📱 **Fully Responsive Layout:** Adapts cleanly across desktop, tablet, and mobile viewports using CSS Grid and Flexbox.
+*   🖋️ **Modern Typography & Glassmorphism:** Styled with *Outfit* and *Plus Jakarta Sans* fonts over frosted-glass cards (`backdrop-filter: blur`).
 
 ---
 
 ## 🛠️ Tech Stack
 
-*   **Frontend Structure:** HTML5
-*   **Styling:** CSS3 (Radial Gradients, Flexbox, Custom Media Queries)
-*   **App Logic & API Integration:** Vanilla JavaScript (ES6 Fetch API, Geolocation API)
-*   **Weather API:** [OpenWeatherMap API](https://openweathermap.org/)
-*   **Icons:** FontAwesome v6.4.0 & Custom Graphical Weather Assets
+*   **Structure:** HTML5
+*   **Styling:** CSS3 (CSS Variables, Flexbox, CSS Grid, Glassmorphism, Keyframe Animations, Media Queries)
+*   **Logic & API:** Vanilla JavaScript (ES6+ `fetch`, `async/await`, Geolocation API, Dynamic SVG & Particle Rendering)
+*   **Weather API:** [OpenWeatherMap Current Weather API](https://openweathermap.org/current)
+*   **Icons:** [Font Awesome v6.5.1](https://fontawesome.com/) & Custom Animated Inline SVGs
 
 ---
 
 ## 📁 Directory Structure
 
 ```text
-Weather WebApp/
-├── index.html          # Main HTML structure
-├── style.css           # Styling, layout, and responsive styles
-├── script.js           # Fetch logic, coordinate mapping, and DOM updates
-└── myImg/              # Weather illustration and metric icon assets
-    ├── sun.png
-    ├── rain.png
-    ├── wind.png
-    ├── humidity.png
-    ├── thermometer.png
-    └── ... (other weather assets)
+Weather-WebApp/
+├── index.html          # Semantic HTML5 structure & weather cards
+├── style.css           # Glassmorphic UI, dynamic weather themes, animations & responsive styles
+├── script.js           # OpenWeatherMap API fetch, unit conversion, SVG & particle rendering
+└── README.md           # Project documentation
 ```
 
 ---
 
 ## 🚀 Setup & Local Installation
-
-To run this application locally on your computer, follow these simple steps:
 
 ### 1. Clone or Download the Project
 ```bash
@@ -58,29 +55,26 @@ cd Weather-WebApp
 ```
 
 ### 2. Configure Your API Key
-The application relies on the OpenWeatherMap API. 
 1. Go to [OpenWeatherMap](https://openweathermap.org/) and sign up for a free account.
-2. Generate a free API Key (AppID) from your account dashboard.
-3. Open `script.js` (and optionally `config.js`) and update the API Key variable with your key:
+2. Generate an API Key from your account dashboard.
+3. Open `script.js` and replace `"API_KEY"` on line 1 with your key:
    ```javascript
    const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
    ```
 
 ### 3. Run the App
-Since the application uses the browser's **Geolocation API** (which requires a secure context or local server environment in many browsers), running it via a local server is recommended:
+Because the **Geolocation API** requires a secure context (`localhost` or `https`), run the app using a local server:
 
 *   **Option A: VS Code Live Server (Recommended)**
     1. Install the **Live Server** extension in VS Code.
-    2. Right-click on `index.html` and select **"Open with Live Server"**.
-    3. The application will launch automatically at `http://127.0.0.1:5500`.
+    2. Right-click `index.html` and select **"Open with Live Server"**.
+    3. Open `http://127.0.0.1:5500` in your browser.
 
-*   **Option B: Simple Python Server**
-    If you have Python installed, you can start a simple server from the project directory:
+*   **Option B: Python HTTP Server**
     ```bash
-    # Python 3
     python -m http.server 5500
     ```
-    Now, visit `http://localhost:5500` in your web browser.
+    Then visit `http://localhost:5500` in your browser.
 
 ---
 
